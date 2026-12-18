@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reducing Food Waste &amp; Pantry Planning with AI | AI for Recipe Scaling Guide</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.65; color: #2d2d2d; background: #fafafa; max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+        header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e0e0e0; }
+        h1 { font-size: 2.25rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; }
+        .breadcrumb { font-size: 0.9rem; color: #777; }
+        .breadcrumb a { color: #555; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        nav { margin: 1.5rem 0; padding: 1rem 1.25rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        nav a { display: inline-block; margin: 0.25rem 0.5rem 0.25rem 0; padding: 0.4rem 0.8rem; background: #f0f0f0; border-radius: 4px; text-decoration: none; color: #2d2d2d; font-size: 0.9rem; font-weight: 500; }
+        nav a:hover { background: #e0e0e0; }
+        main article { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 2.5rem; }
+        article h2 { font-size: 1.5rem; font-weight: 600; color: #1a1a1a; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee; }
+        article h2:first-child { margin-top: 0; }
+        article h3 { font-size: 1.15rem; font-weight: 600; color: #2d2d2d; margin: 1.5rem 0 0.75rem; }
+        article p { margin: 1rem 0; }
+        article ul, article ol { margin: 1rem 0; padding-left: 1.5rem; }
+        article li { margin: 0.4rem 0; }
+        article code { background: #f0f0f0; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9em; }
+        article pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem 1.25rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9rem; line-height: 1.5; }
+        article pre code { background: none; padding: 0; color: inherit; }
+        .checklist { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 1.25rem; margin: 1.5rem 0; }
+        .checklist h3 { margin-top: 0; font-size: 1rem; }
+        .checklist ul { list-style: none; padding: 0; }
+        .checklist li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist input[type="checkbox"] { margin-top: 0.2rem; flex-shrink: 0; width: 1.1rem; height: 1.1rem; accent-color: #2d2d2d; }
+        .checklist label { cursor: pointer; line-height: 1.4; }
+        .prompt-box { background: #f5f0ff; border-left: 3px solid #7c3aed; padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+        .prompt-box code { background: none; color: #4c1d95; font-weight: 500; }
+        footer { text-align: center; padding: 2rem; color: #888; font-size: 0.9rem; }
+        footer a { color: #555; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        @media print { body { background: #fff; padding: 0; } nav, footer { display: none; } article { box-shadow: none; border: none; padding: 0; page-break-inside: avoid; } .checklist input[type="checkbox"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Reducing Food Waste &amp; Pantry Planning with AI</h1>
+        <p class="breadcrumb"><a href="index.html">← Back to Contents</a></p>
+    </header>
+
+    <nav>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="recipe-scaling.html">Recipe Scaling</a>
+        <a href="measurement-conversion.html">Measurement Conversion</a>
+        <a href="ingredient-substitution.html">Ingredient Substitution</a>
+        <a href="food-waste-pantry-planning.html">Food Waste &amp; Pantry Planning</a>
+        <a href="checklists.html">Printable Checklists</a>
+    </nav>
+
+    <main>
+        <article>
+            <h2>Why Food Waste Happens</h2>
+            <p>The average household throws away a significant amount of food each year — not because we don't want to eat it, but because we forget what we have, buy duplicates, or don't know how to use ingredients before they spoil.</p>
+            <p>Food waste in home kitchens usually comes from a few patterns:</p>
+            <ol>
+                <li><strong>Forgetting what you have</strong>: You buy celery, use two stalks, and the rest hides in the crisper drawer until it's limp.</li>
+                <li><strong>Buying without a plan</strong>: A sale looks good, so you buy three avocados but only need one.</li>
+                <li><strong>Not knowing how to use partial ingredients</strong>: Half a can of tomato paste, a handful of fresh herbs, the last few spoonfuls of yogurt.</li>
+                <li><strong>Recipes that don't match your pantry</strong>: You want to make a recipe but it calls for five ingredients you don't have, so you order takeout instead.</li>
+            </ol>
+            <p>AI can help with all of these by acting as an outside brain that sees your ingredients and suggests ways to use them.</p>
+
+            <h2>Step 1: Take a Quick Pantry Inventory</h2>
+            <p>You don't need a perfect inventory. Even a rough list of what's in your fridge, freezer, and cupboards helps the AI give better suggestions.</p>
+            <p><strong>How to do a 5-minute inventory:</strong></p>
+            <ol>
+                <li>Open your fridge and note the perishable items that need to be used soon (vegetables, fruit, meat, dairy, leftovers)</li>
+                <li>Check your freezer for proteins, frozen vegetables, bread, pre-cooked meals</li>
+                <li>Scan your pantry for staples (rice, pasta, beans, canned goods, spices, oils)</li>
+                <li>Write it all down in a quick list — no need to be exact about quantities</li>
+            </ol>
+
+            <p><strong>Example inventory list:</strong></p>
+            <ul>
+                <li>Fridge: 1/2 head cauliflower, 3 eggs, cheddar cheese, milk, leftover roasted chicken (about 1 cup), spinach (half bag), green onions</li>
+                <li>Freezer: frozen peas, 2 chicken breasts, frozen pizza dough, bread</li>
+                <li>Pantry: rice, pasta, canned tomatoes, canned black beans, chicken broth, flour, sugar, spices</li>
+            </ul>
+
+            <h2>Step 2: Ask AI for Meal Ideas Using Your Inventory</h2>
+            <p>With your list in hand, ask the AI for meal ideas. The key is giving the AI both what you have and any constraints.</p>
+            <div class="prompt-box">
+                <code>I want to make dinner using mostly what I have on hand. Here's what I have:<br><br>Fridge: 1/2 head cauliflower, 3 eggs, cheddar cheese, milk, leftover roasted chicken (1 cup), spinach (half bag), green onions<br>Freezer: frozen peas, 2 chicken breasts, frozen pizza dough, bread<br>Pantry: rice, pasta, canned tomatoes, canned black beans, chicken broth, flour, sugar, spices<br><br>I have about 45 minutes to cook. What are 3–4 dinner ideas? For each, tell me what I'd need to buy (if anything) and roughly how long it takes.</code>
+            </div>
+            <p>The AI will generate meal ideas that use your ingredients. It might suggest:</p>
+            <ul>
+                <li>Chicken and cauliflower fried rice (uses leftover chicken, cauliflower, eggs, rice, green onions)</li>
+                <li>Spinach and cheese frittata (uses eggs, spinach, cheese, green onions)</li>
+                <li>Chicken tortilla soup (uses chicken, black beans, canned tomatoes, broth, green onions)</li>
+                <li>Cauliflower mac and cheese (uses cauliflower, pasta, cheese, milk)</li>
+            </ul>
+
+            <h2>Step 3: Ask for Recipes Based on What You Have</h2>
+            <p>Once you pick an idea, ask the AI for a full recipe.</p>
+            <div class="prompt-box">
+                <code>Give me a recipe for chicken and cauliflower fried rice using the ingredients from my list. Scale it for 2 servings. Include step-by-step instructions.</code>
+            </div>
+
+            <h2>Step 4: Ask AI to Help You Use Up Specific Ingredients</h2>
+            <p>Sometimes you have one ingredient that's about to go bad and you want to use it now.</p>
+            <div class="prompt-box">
+                <code>I have half a bag of spinach that will go bad in a day or two. What are 5 different ways I can use it up? I have eggs, cheese, pasta, rice, canned beans, and basic pantry staples.</code>
+            </div>
+            <div class="prompt-box">
+                <code>I have a half-used can of tomato paste (about 2 tablespoons left). How can I use it up in the next few days? What dishes work well with small amounts of tomato paste?</code>
+            </div>
+            <div class="prompt-box">
+                <code>I have 3 overripe bananas. What can I make besides banana bread? I have flour, sugar, eggs, butter, oats, and basic baking ingredients.</code>
+            </div>
+
+            <h2>Step 5: Build a Weekly Meal Plan Around Your Pantry</h2>
+            <p>Instead of planning meals first and then shopping, try reverse meal planning: start with what you have, plan meals around it, then only buy what fills the gaps.</p>
+            <div class="prompt-box">
+                <code>I want to plan 5 dinners for this week using mostly what I already have. Here's my inventory:<br><br>[paste your inventory list]<br><br>Please suggest 5 dinner recipes that use overlapping ingredients so I minimize waste and shopping. For each recipe, tell me what I need to buy. Then create a combined shopping list of just the missing items.</code>
+            </div>
+
+            <h2>Step 6: Learn Simple Preservation Techniques</h2>
+            <p>When you have more of something than you can use immediately, AI can teach you quick preservation methods.</p>
+            <div class="prompt-box">
+                <code>I bought too much cilantro and it wilts fast. What are 3 easy ways to preserve it? I have a freezer and basic kitchen tools.</code>
+            </div>
+            <div class="prompt-box">
+                <code>I have a bunch of fresh ginger. How can I store it so it lasts longer? Can I freeze it? How do I use frozen ginger?</code>
+            </div>
+            <div class="prompt-box">
+                <code>I have leftover fresh herbs (parsley, thyme, rosemary). What's the best way to freeze them in oil or water for later use in cooking?</code>
+            </div>
+
+            <h2>Step 7: Ask AI for "Clean Out the Fridge" Recipes</h2>
+            <p>Every few weeks, use AI to help you cook a meal that uses up odds and ends.</p>
+            <div class="prompt-box">
+                <code>It's "clean out the fridge" night. I have: 1/2 zucchini, 1 carrot, 1/2 onion, 3 eggs, some leftover rice, a handful of frozen corn, and basic pantry staples. Give me a recipe that uses as many of these as possible in one dish.</code>
+            </div>
+
+            <h2>Step 8: Track What You Waste (Optional)</h2>
+            <p>If you want to reduce waste systematically, keep a small note on your fridge for a week:</p>
+            <ul>
+                <li>What did I throw away this week? (e.g., "half a bag of salad mix," "moldy berries," "leftover soup I forgot about")</li>
+            </ul>
+            <p>At the end of the week, tell the AI:</p>
+            <div class="prompt-box">
+                <code>Last week I threw away: [list]. What patterns do you see, and what are 3 habits I could change to waste less?</code>
+            </div>
+            <p>The AI can spot patterns like "you buy bagged salad but only eat half" and suggest "buy whole heads of lettuce and wash as needed" or "plan two salad meals per week when you buy greens.</p>
+
+            <div class="checklist">
+                <h3>Printable Checklist: Reducing Food Waste with AI</h3>
+                <ul>
+                    <li><label><input type="checkbox"> Do a 5-minute fridge/freezer/pantry inventory (write it down or take a photo)</label></li>
+                    <li><label><input type="checkbox"> Ask AI for dinner ideas using your inventory</label></li>
+                    <li><label><input type="checkbox"> Pick one recipe and ask AI for step-by-step instructions</label></li>
+                    <li><label><input type="checkbox"> Identify 1–2 ingredients that need using soon and ask AI for specific ways to use them</label></li>
+                    <li><label><input type="checkbox"> Try a "clean out the fridge" meal once every 2–3 weeks</label></li>
+                    <li><label><input type="checkbox"> Keep a waste log for one week, then ask AI for pattern analysis</label></li>
+                    <li><label><input type="checkbox"> When you have excess, ask AI for simple preservation methods (freeze, dry, pickle)</label></li>
+                    <li><label><input type="checkbox"> Build your next shopping list based on what's missing from your pantry-based meal plan</label></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 Asdale Dynamics, LLC. All rights reserved.</p>
+        <p>Licensed under the MIT License.</p>
+    </footer>
+</body>
+</html>

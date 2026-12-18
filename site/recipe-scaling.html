@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scaling Recipes with AI | AI for Recipe Scaling Guide</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.65; color: #2d2d2d; background: #fafafa; max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+        header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e0e0e0; }
+        h1 { font-size: 2.25rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; }
+        .breadcrumb { font-size: 0.9rem; color: #777; }
+        .breadcrumb a { color: #555; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        nav { margin: 1.5rem 0; padding: 1rem 1.25rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        nav a { display: inline-block; margin: 0.25rem 0.5rem 0.25rem 0; padding: 0.4rem 0.8rem; background: #f0f0f0; border-radius: 4px; text-decoration: none; color: #2d2d2d; font-size: 0.9rem; font-weight: 500; }
+        nav a:hover { background: #e0e0e0; }
+        main article { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 2.5rem; }
+        article h2 { font-size: 1.5rem; font-weight: 600; color: #1a1a1a; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee; }
+        article h2:first-child { margin-top: 0; }
+        article h3 { font-size: 1.15rem; font-weight: 600; color: #2d2d2d; margin: 1.5rem 0 0.75rem; }
+        article p { margin: 1rem 0; }
+        article ul, article ol { margin: 1rem 0; padding-left: 1.5rem; }
+        article li { margin: 0.4rem 0; }
+        article code { background: #f0f0f0; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9em; }
+        article pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem 1.25rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9rem; line-height: 1.5; }
+        article pre code { background: none; padding: 0; color: inherit; }
+        .checklist { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 1.25rem; margin: 1.5rem 0; }
+        .checklist h3 { margin-top: 0; font-size: 1rem; }
+        .checklist ul { list-style: none; padding: 0; }
+        .checklist li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist input[type="checkbox"] { margin-top: 0.2rem; flex-shrink: 0; width: 1.1rem; height: 1.1rem; accent-color: #2d2d2d; }
+        .checklist label { cursor: pointer; line-height: 1.4; }
+        .prompt-box { background: #f5f0ff; border-left: 3px solid #7c3aed; padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+        .prompt-box code { background: none; color: #4c1d95; font-weight: 500; }
+        footer { text-align: center; padding: 2rem; color: #888; font-size: 0.9rem; }
+        footer a { color: #555; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        @media print { body { background: #fff; padding: 0; } nav, footer { display: none; } article { box-shadow: none; border: none; padding: 0; page-break-inside: avoid; } .checklist input[type="checkbox"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Scaling Recipes with AI</h1>
+        <p class="breadcrumb"><a href="index.html">← Back to Contents</a></p>
+    </header>
+
+    <nav>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="recipe-scaling.html">Recipe Scaling</a>
+        <a href="measurement-conversion.html">Measurement Conversion</a>
+        <a href="ingredient-substitution.html">Ingredient Substitution</a>
+        <a href="food-waste-pantry-planning.html">Food Waste & Pantry Planning</a>
+        <a href="checklists.html">Printable Checklists</a>
+    </nav>
+
+    <main>
+        <article>
+            <h2>Why Scaling Feels Hard</h2>
+            <p>One of the most common challenges home cooks face is adapting a recipe to serve the right number of people. A recipe written for 6 people might need to become 4, or 2, or 8. The math feels harder than it should be, especially when fractions are involved.</p>
+            <p>Most recipes are written for 4–6 servings, which is great for feeding a family but less great for cooking for one, two, or a larger group. When you need to adjust the quantities, the math can get tricky:</p>
+            <ul>
+                <li>Halving 1 3/4 cups of flour is not obvious</li>
+                <li>Scaling 3/4 teaspoon of baking soda up by 2.5 times requires calculator work</li>
+                <li>Adjusting cooking times and temperatures does not scale linearly</li>
+            </ul>
+            <p>AI is great at this exact kind of math. Instead of doing fractions in your head, you let the AI do the calculation while you focus on the cooking.</p>
+
+            <h2>Step 1: Get Your Recipe into a Format the AI Can Work With</h2>
+            <p>For the best results, copy your recipe text into the AI chat. Make sure it lists ingredients with amounts and units, and notes the original serving size.</p>
+            <p>If the recipe only has ingredient lists without explicit serving sizes, look for clues like "serves 6" or "this makes 4 portions."</p>
+            <div class="prompt-box">
+                <code>I'm pasting a recipe below. It serves 6 people. I need to scale it to serve 4 people instead. Here is the recipe:<br><br>[paste recipe text here]</code>
+            </div>
+
+            <h2>Step 2: Ask the AI to Scale the Recipe</h2>
+            <p>Once you have your recipe text in the chat, ask the AI to scale it. Use a clear request:</p>
+            <div class="prompt-box">
+                <code>Please scale this recipe from 6 servings to 4 servings. Adjust all ingredient quantities proportionally. Return the full recipe with updated ingredient amounts and updated instructions if needed.</code>
+            </div>
+            <p>The AI will calculate the scaling factor (4/6 = 2/3) and adjust each ingredient amount. You will get back a recipe sized for 4 servings.</p>
+
+            <h2>Step 3: Inspect the Results — Especially Fractions</h2>
+            <p>After the AI returns the scaled recipe, check the math on a few key ingredients. Some AI tools may leave fractions unsimplified or use decimal amounts that are hard to measure.</p>
+            <p>If you see something like "0.6666667 cups of flour," ask the AI to simplify it:</p>
+            <div class="prompt-box">
+                <code>Can you express 0.6666667 cups as a simplified fraction? What about in ounces or grams instead?</code>
+            </div>
+            <p>For practical cooking, fractions like 2/3 cup or 1/2 cup are much more useful than decimals.</p>
+
+            <h2>Step 4: Request Weight-Based Measurements (Recommended)</h2>
+            <p>Whenever possible, ask the AI to provide ingredient amounts in weight (ounces or grams) rather than volume (cups, tablespoons). Weight measurements are more precise because:</p>
+            <ul>
+                <li>Flour packed into a cup is heavier than flour spooned into a cup</li>
+                <li>Baking is more consistent when you measure by weight</li>
+                <li>Converting between units is more accurate when you start from weight</li>
+            </ul>
+            <div class="prompt-box">
+                <code>Please provide the scaled ingredient amounts in both cups/tablespoons AND ounces/grams. I want to use weight measurements for better accuracy.</code>
+            </div>
+
+            <h2>Step 5: Adjust Cooking Times and Temperatures</h2>
+            <p>Scaling the ingredient amounts is only half the task. Cooking times and temperatures often need adjustment too, especially when scaling down significantly.</p>
+            <p><strong>General guidelines:</strong></p>
+            <ul>
+                <li><strong>Scaling down a lot</strong> (e.g., from 8 servings to 2): Reduce baking time, but keep the oven temperature the same. Start checking for doneness 10–15 minutes earlier than the original recipe calls for.</li>
+                <li><strong>Scaling up a little</strong> (e.g., from 4 servings to 6): You may need to increase baking time slightly, but keep the temperature the same. Check for doneness at the original time first.</li>
+                <li><strong>Scaling up a lot</strong> (e.g., from 4 servings to 12): You may need to bake in multiple batches, use larger pans, or adjust temperature slightly.</li>
+            </ul>
+            <div class="prompt-box">
+                <code>The original recipe bakes at 350°F for 30 minutes. I'm scaling from 6 servings to 2 servings. How should I adjust the baking time and temperature?</code>
+            </div>
+
+            <h2>Step 6: Taste and Adjust</h2>
+            <p>No matter how good the math is, real-world cooking variables always exist. Your oven may run hotter or cooler than the recipe assumed. Your ingredients may have slightly different moisture content. Your personal taste preferences may differ from the recipe developer's.</p>
+            <p>After you make a scaled recipe for the first time:</p>
+            <ul>
+                <li>Taste as you go and adjust seasoning as needed</li>
+                <li>Make notes for next time: "I added 1/4 tsp more salt" or "Next time I'll bake 5 minutes longer"</li>
+                <li>Accept that the first attempt may not be perfect, and that is okay</li>
+            </ul>
+
+            <h2>Example: Scaling a Chocolate Chip Cookie Recipe</h2>
+            <p><strong>Original recipe (makes 36 cookies):</strong></p>
+            <ul>
+                <li>2 1/4 cups all-purpose flour</li>
+                <li>1 teaspoon baking soda</li>
+                <li>1 teaspoon salt</li>
+                <li>1 cup (2 sticks) unsalted butter, room temperature</li>
+                <li>3/4 cup granulated sugar</li>
+                <li>3/4 cup brown sugar, packed</li>
+                <li>1 teaspoon vanilla extract</li>
+                <li>2 large eggs</li>
+                <li>2 cups semisweet chocolate chips</li>
+            </ul>
+            <p><strong>Goal: Scale to make 12 cookies (one-third of original).</strong></p>
+            <div class="prompt-box">
+                <code>Please scale this recipe from 36 cookies to 12 cookies. Return all ingredient amounts adjusted proportionally. Express fractions in simplest form and provide both cup measurements and gram weights where possible.</code>
+            </div>
+            <p><strong>Expected AI response (adjusted amounts):</strong></p>
+            <ul>
+                <li>3/4 cup all-purpose flour (or 90 grams)</li>
+                <li>1/3 teaspoon baking soda</li>
+                <li>1/3 teaspoon salt</li>
+                <li>1/3 cup (about 53 grams) unsalted butter, room temperature</li>
+                <li>1/4 cup granulated sugar (or about 50 grams)</li>
+                <li>1/4 cup brown sugar, packed (or about 55 grams)</li>
+                <li>1/3 teaspoon vanilla extract</li>
+                <li>2/3 large egg (beat one egg and use about 2 tablespoons)</li>
+                <li>2/3 cup semisweet chocolate chips (or about 85 grams)</li>
+            </ul>
+            <p><strong>Additional AI follow-up questions you might ask:</strong></p>
+            <ul>
+                <li>"The baking time was 12 minutes for 36 cookies. How long should I bake 12 cookies?"</li>
+                <li>"I don't have semisweet chocolate chips. What can I substitute?"</li>
+                <li>"I want to make these chewier. What adjustment would you suggest?"</li>
+            </ul>
+
+            <div class="checklist">
+                <h3>Printable Checklist: Scaling a Recipe</h3>
+                <ul>
+                    <li><label><input type="checkbox"> Write down the original recipe with exact ingredient amounts and serving size</label></li>
+                    <li><label><input type="checkbox"> Copy the recipe text into your AI chat tool</label></li>
+                    <li><label><input type="checkbox"> Ask the AI to scale from original servings to desired servings</label></li>
+                    <li><label><input type="checkbox"> Check the math on 2–3 key ingredients — verify fractions and units</label></li>
+                    <li><label><input type="checkbox"> Ask for weight measurements (ounces/grams) in addition to volume</label></li>
+                    <li><label><input type="checkbox"> Ask the AI to adjust cooking time and temperature for the new size</label></li>
+                    <li><label><input type="checkbox"> Make notes after your first attempt: what worked, what to adjust</label></li>
+                    <li><label><input type="checkbox"> Keep this checklist handy for future recipe scaling</label></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 Asdale Dynamics, LLC. All rights reserved.</p>
+        <p>Licensed under the MIT License.</p>
+    </footer>
+</body>
+</html>

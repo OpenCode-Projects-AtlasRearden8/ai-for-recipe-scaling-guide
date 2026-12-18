@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingredient Substitution with AI | AI for Recipe Scaling Guide</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.65; color: #2d2d2d; background: #fafafa; max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+        header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e0e0e0; }
+        h1 { font-size: 2.25rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; }
+        .breadcrumb { font-size: 0.9rem; color: #777; }
+        .breadcrumb a { color: #555; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        nav { margin: 1.5rem 0; padding: 1rem 1.25rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        nav a { display: inline-block; margin: 0.25rem 0.5rem 0.25rem 0; padding: 0.4rem 0.8rem; background: #f0f0f0; border-radius: 4px; text-decoration: none; color: #2d2d2d; font-size: 0.9rem; font-weight: 500; }
+        nav a:hover { background: #e0e0e0; }
+        main article { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 2.5rem; }
+        article h2 { font-size: 1.5rem; font-weight: 600; color: #1a1a1a; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee; }
+        article h2:first-child { margin-top: 0; }
+        article h3 { font-size: 1.15rem; font-weight: 600; color: #2d2d2d; margin: 1.5rem 0 0.75rem; }
+        article p { margin: 1rem 0; }
+        article ul, article ol { margin: 1rem 0; padding-left: 1.5rem; }
+        article li { margin: 0.4rem 0; }
+        article code { background: #f0f0f0; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9em; }
+        article pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem 1.25rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9rem; line-height: 1.5; }
+        article pre code { background: none; padding: 0; color: inherit; }
+        .checklist { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 1.25rem; margin: 1.5rem 0; }
+        .checklist h3 { margin-top: 0; font-size: 1rem; }
+        .checklist ul { list-style: none; padding: 0; }
+        .checklist li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist input[type="checkbox"] { margin-top: 0.2rem; flex-shrink: 0; width: 1.1rem; height: 1.1rem; accent-color: #2d2d2d; }
+        .checklist label { cursor: pointer; line-height: 1.4; }
+        .prompt-box { background: #f5f0ff; border-left: 3px solid #7c3aed; padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+        .prompt-box code { background: none; color: #4c1d95; font-weight: 500; }
+        footer { text-align: center; padding: 2rem; color: #888; font-size: 0.9rem; }
+        footer a { color: #555; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        @media print { body { background: #fff; padding: 0; } nav, footer { display: none; } article { box-shadow: none; border: none; padding: 0; page-break-inside: avoid; } .checklist input[type="checkbox"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ingredient Substitution with AI</h1>
+        <p class="breadcrumb"><a href="index.html">← Back to Contents</a></p>
+    </header>
+
+    <nav>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="recipe-scaling.html">Recipe Scaling</a>
+        <a href="measurement-conversion.html">Measurement Conversion</a>
+        <a href="ingredient-substitution.html">Ingredient Substitution</a>
+        <a href="food-waste-pantry-planning.html">Food Waste &amp; Pantry Planning</a>
+        <a href="checklists.html">Printable Checklists</a>
+    </nav>
+
+    <main>
+        <article>
+            <h2>Why Substitution Feels Risky</h2>
+            <p>It happens to every cook: you're halfway through making a recipe and realize you're missing an ingredient. Or you're making a recipe but can't use one of the ingredients due to allergies, dietary preferences, or what's in your pantry.</p>
+            <p>Substituting ingredients isn't as simple as swapping one word for another. Ingredients serve different roles in a recipe:</p>
+            <ul>
+                <li><strong>Butter</strong> adds fat, flavor, moisture, and tenderness</li>
+                <li><strong>Eggs</strong> bind ingredients together and add leavening</li>
+                <li><strong>Flour</strong> provides structure</li>
+                <li><strong>Baking powder</strong> and <strong>baking soda</strong> create lift and rise</li>
+                <li><strong>Sugar</strong> adds sweetness, browning, and moisture retention</li>
+            </ul>
+            <p>If you substitute the wrong thing, your cookies might spread too flat, your cake might not rise, or your sauce might taste wrong. AI can help because it understands what each ingredient contributes to the dish.</p>
+
+            <h2>Step 1: Identify the Role of the Missing Ingredient</h2>
+            <p>Before asking for a substitute, understand what the ingredient does in your recipe. Ask yourself:</p>
+            <ul>
+                <li>Is it for flavor? (vanilla extract, herbs, spices)</li>
+                <li>Is it for texture? (butter, oil, cream, cornstarch)</li>
+                <li>Is it for structure? (eggs, flour, gelatin)</li>
+                <li>Is it for leavening? (baking powder, baking soda, yeast)</li>
+                <li>Is it for moisture? (milk, water, oil, applesauce)</li>
+            </ul>
+            <div class="prompt-box">
+                <code>I'm making chocolate chip cookies and I don't have brown sugar. What does brown sugar do in cookie recipes, and what can I substitute instead?</code>
+            </div>
+
+            <h2>Step 2: Ask the AI for Substitutions</h2>
+            <p>When you ask for substitutions, be specific about what you have available. The more context you give, the better the answer.</p>
+            <div class="prompt-box">
+                <code>I'm making [recipe name] and I don't have [missing ingredient]. What are good substitutions? I have [list what you do have] on hand. Please explain how each substitute will change the taste or texture, if at all.</code>
+            </div>
+            <p><strong>Concrete example:</strong></p>
+            <div class="prompt-box">
+                <code>I'm making banana bread and I don't have baking soda. What can I use instead? I have baking powder and yeast in my pantry. Will the bread still rise properly?</code>
+            </div>
+            <p><strong>Another example:</strong></p>
+            <div class="prompt-box">
+                <code>I'm making a creamy pasta sauce and I don't have heavy cream. I have milk, butter, and flour. Can I substitute those? Will the sauce still be rich?</code>
+            </div>
+
+            <h2>Step 3: Understand How Substitutions Change Results</h2>
+            <p>Every substitution changes something — sometimes subtly, sometimes noticeably. The AI should tell you what to expect. Common trade-offs:</p>
+            <ul>
+                <li><strong>Lower fat substitutions</strong> may make baked goods less moist or tender</li>
+                <li><strong>Different leavening agents</strong> may change how much a baked good rises</li>
+                <li><strong>Oil instead of butter</strong> changes flavor but can work in many recipes</li>
+                <li><strong>Non-dairy milk instead of dairy milk</strong> works in most recipes but may change richness slightly</li>
+            </ul>
+            <div class="prompt-box">
+                <code>If I substitute [ingredient A] for [ingredient B] in this recipe, how will the taste and texture change? Is there anything I should adjust to compensate?</code>
+            </div>
+
+            <h2>Step 4: Handle Dietary Restrictions Carefully</h2>
+            <p>If you need substitutions because of allergies, intolerances, or dietary choices, ask the AI to focus on that constraint.</p>
+            <div class="prompt-box">
+                <code>I need to make this recipe dairy-free. I don't have dairy-free butter. What plant-based butter alternatives work best in baking, and which brands or types should I look for?</code>
+            </div>
+            <div class="prompt-box">
+                <code>I need a gluten-free substitute for all-purpose flour in this pancake recipe. What gluten-free flour blend works best, and do I need to add anything else like xanthan gum?</code>
+            </div>
+            <p><strong>Important</strong>: AI can give general guidance, but for severe allergies, always read ingredient labels yourself and verify allergen information with manufacturers. Cross-contamination is real and AI cannot guarantee safety for severe allergies.</p>
+
+            <h2>Step 5: Test and Take Notes</h2>
+            <p>Substitution is part science, part art. The first time you substitute, the result might be slightly different — and that's okay. What matters is learning from it.</p>
+            <p>After making a dish with a substitution, write down:</p>
+            <ul>
+                <li>What you substituted</li>
+                <li>How the taste compared to the original</li>
+                <li>How the texture compared</li>
+                <li>Whether you'd make the same substitution again</li>
+            </ul>
+            <p>This builds your own personal substitution knowledge base over time.</p>
+
+            <h2>Common Substitutions Cheat Sheet</h2>
+            <p>Here are some frequently useful substitutions that AI can confirm and expand on for your specific recipe:</p>
+
+            <h3>Dairy Substitutions</h3>
+            <ul>
+                <li><strong>Butter</strong>: Oil (use 7/8 cup oil for 1 cup butter), margarine, plant-based butter</li>
+                <li><strong>Heavy cream</strong>: Whole milk + butter, evaporated milk, coconut cream (canned)</li>
+                <li><strong>Milk</strong>: Water + butter, plant milk (almond, oat, soy), evaporated milk diluted with water</li>
+                <li><strong>Buttermilk</strong>: Milk + 1 tablespoon lemon juice or vinegar per cup, let sit 5 minutes</li>
+                <li><strong>Sour cream</strong>: Plain Greek yogurt, plant-based yogurt, buttermilk</li>
+            </ul>
+
+            <h3>Sugar Substitutions</h3>
+            <ul>
+                <li><strong>Brown sugar</strong>: White sugar + 1 tablespoon molasses per cup (or just white sugar if that's all you have)</li>
+                <li><strong>White sugar</strong>: Honey (use 3/4 cup honey for 1 cup sugar, reduce liquid slightly), maple syrup, coconut sugar</li>
+                <li><strong>Powdered sugar</strong>: Blend white sugar in a food processor until fine, add a pinch of cornstarch</li>
+            </ul>
+
+            <h3>Egg Substitutions</h3>
+            <ul>
+                <li><strong>One egg</strong>: 1/4 cup unsweetened applesauce, 1/4 cup mashed banana, 1 tablespoon ground flaxseed + 3 tablespoons water (let sit 5 minutes), 1/4 cup yogurt</li>
+                <li>Note: egg substitutes change binding and leavening properties differently</li>
+            </ul>
+
+            <h3>Leavening Substitutions</h3>
+            <ul>
+                <li><strong>Baking powder</strong>: 1/4 teaspoon baking soda + 1/2 teaspoon cream of tartar per 1 teaspoon baking powder</li>
+                <li><strong>Baking soda</strong>: Harder to substitute — usually need to adjust acid in recipe too</li>
+            </ul>
+
+            <h3>Flour Substitutions</h3>
+            <ul>
+                <li><strong>All-purpose flour</strong>: Bread flour (for chewier results), cake flour (for tender results), whole wheat flour (denser, nuttier)</li>
+                <li><strong>Gluten-free</strong>: Gluten-free all-purpose blend (with xanthan gum if not already included)</li>
+            </ul>
+
+            <div class="prompt-box">
+                <code>Is [substitute] a good replacement for [original ingredient] in [specific recipe]? What ratio should I use, and what changes should I expect?</code>
+            </div>
+
+            <div class="checklist">
+                <h3>Printable Checklist: Making a Substitution</h3>
+                <ul>
+                    <li><label><input type="checkbox"> Identify what the missing ingredient does (flavor, texture, structure, leavening, moisture)</label></li>
+                    <li><label><input type="checkbox"> Note what ingredients you do have available</label></li>
+                    <li><label><input type="checkbox"> Ask AI for substitution options with context about your recipe and pantry</label></li>
+                    <li><label><input type="checkbox"> Read the AI's notes on how taste and texture might change</label></li>
+                    <li><label><input type="checkbox"> Make the substitution and taste/adjust as you cook</label></li>
+                    <li><label><input type="checkbox"> After eating, note whether the substitution worked well</label></li>
+                    <li><label><input type="checkbox"> Keep a running list of substitutions that worked for you</label></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 Asdale Dynamics, LLC. All rights reserved.</p>
+        <p>Licensed under the MIT License.</p>
+    </footer>
+</body>
+</html>

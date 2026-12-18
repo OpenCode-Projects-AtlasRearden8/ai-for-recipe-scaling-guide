@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started with AI for Cooking | AI for Recipe Scaling Guide</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.65; color: #2d2d2d; background: #fafafa; max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+        header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e0e0e0; }
+        h1 { font-size: 2.25rem; font-weight: 700; color: #1a1a1a; margin-bottom: 0.5rem; }
+        .breadcrumb { font-size: 0.9rem; color: #777; }
+        .breadcrumb a { color: #555; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        nav { margin: 1.5rem 0; padding: 1rem 1.25rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        nav a { display: inline-block; margin: 0.25rem 0.5rem 0.25rem 0; padding: 0.4rem 0.8rem; background: #f0f0f0; border-radius: 4px; text-decoration: none; color: #2d2d2d; font-size: 0.9rem; font-weight: 500; }
+        nav a:hover { background: #e0e0e0; }
+        main article { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 2.5rem; }
+        article h2 { font-size: 1.5rem; font-weight: 600; color: #1a1a1a; margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee; }
+        article h2:first-child { margin-top: 0; }
+        article h3 { font-size: 1.15rem; font-weight: 600; color: #2d2d2d; margin: 1.5rem 0 0.75rem; }
+        article p { margin: 1rem 0; }
+        article ul, article ol { margin: 1rem 0; padding-left: 1.5rem; }
+        article li { margin: 0.4rem 0; }
+        article code { background: #f0f0f0; padding: 0.15rem 0.4rem; border-radius: 4px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9em; }
+        article pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem 1.25rem; border-radius: 6px; overflow-x: auto; margin: 1rem 0; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.9rem; line-height: 1.5; }
+        article pre code { background: none; padding: 0; color: inherit; }
+        .checklist { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 1.25rem; margin: 1.5rem 0; }
+        .checklist h3 { margin-top: 0; font-size: 1rem; }
+        .checklist ul { list-style: none; padding: 0; }
+        .checklist li { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
+        .checklist li:last-child { border-bottom: none; }
+        .checklist input[type="checkbox"] { margin-top: 0.2rem; flex-shrink: 0; width: 1.1rem; height: 1.1rem; accent-color: #2d2d2d; }
+        .checklist label { cursor: pointer; line-height: 1.4; }
+        .prompt-box { background: #f5f0ff; border-left: 3px solid #7c3aed; padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+        .prompt-box code { background: none; color: #4c1d95; font-weight: 500; }
+        footer { text-align: center; padding: 2rem; color: #888; font-size: 0.9rem; }
+        footer a { color: #555; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        @media print { body { background: #fff; padding: 0; } nav, footer { display: none; } article { box-shadow: none; border: none; padding: 0; page-break-inside: avoid; } .checklist input[type="checkbox"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Getting Started with AI for Cooking</h1>
+        <p class="breadcrumb"><a href="index.html">← Back to Contents</a></p>
+    </header>
+
+    <nav>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="recipe-scaling.html">Recipe Scaling</a>
+        <a href="measurement-conversion.html">Measurement Conversion</a>
+        <a href="ingredient-substitution.html">Ingredient Substitution</a>
+        <a href="food-waste-pantry-planning.html">Food Waste & Pantry Planning</a>
+        <a href="checklists.html">Printable Checklists</a>
+    </nav>
+
+    <main>
+        <article>
+            <h2>Why Use AI in the Kitchen?</h2>
+            <p>Cooking and baking are full of small decisions that add up to big results. How many servings does this soup make? Should I use grams or cups? What can I use instead of buttermilk? Can I turn this wilted spinach into dinner tonight instead of throwing it away?</p>
+            <p>These are the kinds of questions AI is good at answering. A large language model can:</p>
+            <ul>
+                <li>Do the math for you when scaling recipes up or down</li>
+                <li>Convert between cups, ounces, grams, and other units</li>
+                <li>Suggest ingredient substitutions based on what you have on hand</li>
+                <li>Help you plan meals using ingredients you already own</li>
+                <li>Explain cooking techniques in plain language</li>
+            </ul>
+            <p>You do not need to be a tech expert to use these tools. If you can type a question into a search box, you can use AI.</p>
+
+            <h2>What This Guide Covers</h2>
+            <p>This manual walks you through five practical areas:</p>
+            <ol>
+                <li><strong>Scaling recipes</strong> — making a recipe larger or smaller without ruining the result</li>
+                <li><strong>Converting measurements</strong> — cups to grams, tablespoons to milliliters, and why weight matters</li>
+                <li><strong>Substituting ingredients</strong> — finding reliable swaps when you are missing something</li>
+                <li><strong>Reducing food waste</strong> — using what you have before it spoils</li>
+                <li><strong>Planning meals around pantry items</strong> — building dinner from ingredients already in your cupboards</li>
+            </ol>
+            <p>Each section includes step-by-step instructions, example prompts you can copy and paste, and printable checklists you can tape to your refrigerator.</p>
+
+            <h2>How to Use This Manual</h2>
+            <p>Read this guide straight through, or jump to the section you need right now. The sections are designed to work independently, so you do not need to finish one before starting another.</p>
+            <p>Each section follows the same structure:</p>
+            <ul>
+                <li><strong>What you will learn</strong> — a quick summary</li>
+                <li><strong>Step-by-step instructions</strong> — numbered steps you can follow</li>
+                <li><strong>Example prompts</strong> — copy-paste ready text to use with AI tools</li>
+                <li><strong>Common mistakes</strong> — what to watch out for</li>
+                <li><strong>Printable checklist</strong> — a short list you can print and keep handy</li>
+            </ul>
+
+            <h2>Choosing an AI Tool</h2>
+            <p>You can use any AI chat tool you already have access to. Free options work perfectly for everything in this guide. You do not need a paid subscription.</p>
+            <p>Popular free AI chat tools include:</p>
+            <ul>
+                <li>The free tier of major AI assistants available in your web browser or phone app</li>
+                <li>Free AI tools built into your existing apps (some search engines and productivity suites include AI features)</li>
+            </ul>
+            <p>You only need one tool. Pick whichever one you are most comfortable with and stick with it while you learn.</p>
+
+            <h2>Privacy and Safety</h2>
+            <p>This guide focuses on cooking, nutrition, and food waste. Do not share personal information like your home address, phone number, or financial details with any AI tool. If an AI tool asks for information that feels too personal, you can decline to provide it and still use the tool for recipe questions.</p>
+            <p>This guide is educational only. It is not a substitute for professional dietary advice. If you have food allergies, medical conditions, or specific nutritional needs, consult a qualified healthcare provider or registered dietitian before making major changes to your diet.</p>
+
+            <h2>Your First AI Kitchen Conversation</h2>
+            <p>Here is a simple way to start. Open your AI chat tool and type something like this:</p>
+            <div class="prompt-box">
+                <code>I want to make a chocolate chip cookie recipe that makes 24 cookies, but I only want to make 12 cookies. Can you help me scale the ingredients down?</code>
+            </div>
+            <p>The AI will respond with adjusted ingredient amounts. You can then ask follow-up questions like:</p>
+            <ul>
+                <li>"Should I use weight measurements instead of cups for better accuracy?"</li>
+                <li>"I don't have butter. What can I use instead?"</li>
+                <li>"How should I adjust the baking time for a smaller batch?"</li>
+            </ul>
+            <p>That is it. You are already using AI in your kitchen.</p>
+
+            <h2>What Comes Next</h2>
+            <p>Turn to the recipe scaling section when you want to adjust a recipe for your household size. Go to the measurement conversion section when you want to work with grams instead of cups. Visit the ingredient substitution section when you are missing something in the middle of cooking. Read the food waste section when you want to use up ingredients before they spoil.</p>
+            <p>Let's get cooking.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 Asdale Dynamics, LLC. All rights reserved.</p>
+        <p>Licensed under the MIT License.</p>
+    </footer>
+</body>
+</html>

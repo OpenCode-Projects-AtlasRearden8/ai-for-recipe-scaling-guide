@@ -1,0 +1,10 @@
+Problem: Home bakers and cooks frequently need to scale recipes up or down for different household sizes, but converting volume measurements (cups, tablespoons) to weight (ounces, grams) is imprecise and conversion charts are scattered. When an ingredient is missing, finding a reliable substitution that maintains texture and flavor is guesswork. Planning meals around existing pantry items to reduce food waste requires manual inventory tracking and creative thinking most people don't have time for. Example: A baker with a half-recipe for 36 cookies wants to make only 12, but simply halving cup measurements yields too dry a dough because flour compacts differently than scooped volumes suggest.
+
+Who: Beginner home cooks and bakers, especially those cooking for 1–3 people (singles, couples, small families) who frequently need to adapt standard recipes designed for 4–6 servings. Example: A college student using a family-sized pasta recipe for one person, struggling with proportional ingredient math and missing ingredient substitutions.
+
+Today: They cope by manually multiplying fractions, searching separate conversion charts online, winging substitutions that often fail, and either over-buying ingredients or accepting food waste. This hurts because it wastes money, creates food anxiety, discourages cooking confidence, and contributes to the average household throwing away 20% of purchased food.
+
+Alternatives: 1) Allrecipes' recipe converter — handles basic scaling but defaults to volume measurements (imprecise), offers no substitution guidance, and requires internet. 2) SuperCook's pantry planner — helps use what you have but doesn't scale recipes or provide AI-powered substitution suggestions.
+
+Why this wins: AI-powered precision scaling using weight measurements, intelligent substitutions based on flavor chemistry and dietary needs, automated pantry-to-recipe matching that reduces waste, and all delivered in warm plain English that builds cooking confidence rather than assuming expertise.
+VERDICT: BUILD

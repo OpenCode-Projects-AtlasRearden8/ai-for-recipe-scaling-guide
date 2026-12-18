@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI for Recipe Scaling Guide</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.65;
+            color: #2d2d2d;
+            background: #fafafa;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 0.75rem;
+        }
+        .subtitle {
+            font-size: 1.15rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        nav {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        nav h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+        nav ul {
+            list-style: none;
+        }
+        nav li {
+            margin: 0.5rem 0;
+        }
+        nav a {
+            display: block;
+            padding: 0.75rem 1rem;
+            background: #f5f5f5;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #2d2d2d;
+            font-weight: 500;
+            transition: background 0.2s, transform 0.1s;
+        }
+        nav a:hover {
+            background: #e8e8e8;
+            transform: translateX(4px);
+        }
+        nav a:active {
+            transform: translateX(2px);
+        }
+        main article {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        article h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        article h2:first-child {
+            margin-top: 0;
+        }
+        article h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #2d2d2d;
+            margin: 1.5rem 0 0.75rem;
+        }
+        article p {
+            margin: 1rem 0;
+        }
+        article ul, article ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        article li {
+            margin: 0.4rem 0;
+        }
+        article code {
+            background: #f0f0f0;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.9em;
+        }
+        article pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        article pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+        .checklist {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+        }
+        .checklist h3 {
+            margin-top: 0;
+            font-size: 1rem;
+        }
+        .checklist ul {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        .checklist input[type="checkbox"] {
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+            width: 1.1rem;
+            height: 1.1rem;
+            accent-color: #2d2d2d;
+        }
+        .checklist label {
+            cursor: pointer;
+            line-height: 1.4;
+        }
+        .prompt-box {
+            background: #f5f0ff;
+            border-left: 3px solid #7c3aed;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .prompt-box code {
+            background: none;
+            color: #4c1d95;
+            font-weight: 500;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #555;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        .toc {
+            background: #f9f9f9;
+            border-radius: 6px;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .toc h3 {
+            margin: 0 0 0.75rem;
+            font-size: 1rem;
+        }
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+        .toc li {
+            margin: 0.35rem 0;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #333;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            nav, footer {
+                display: none;
+            }
+            article {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                page-break-inside: avoid;
+            }
+            .checklist input[type="checkbox"] {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AI for Recipe Scaling Guide</h1>
+        <p class="subtitle">A beginner-friendly manual for home cooks and bakers. Use AI to scale recipes, convert measurements, substitute ingredients, reduce food waste, and plan meals around pantry items.</p>
+    </header>
+
+    <nav>
+        <h2>Contents</h2>
+        <ul>
+            <li><a href="getting-started.html">Getting Started with AI for Cooking</a></li>
+            <li><a href="recipe-scaling.html">Scaling Recipes with AI</a></li>
+            <li><a href="measurement-conversion.html">Converting Measurements with AI</a></li>
+            <li><a href="ingredient-substitution.html">Ingredient Substitution with AI</a></li>
+            <li><a href="food-waste-pantry-planning.html">Reducing Food Waste & Pantry Planning</a></li>
+            <li><a href="checklists.html">Printable Checklists</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article>
+            <h2>Welcome</h2>
+            <p>This guide is written for home cooks and bakers who want practical, no-nonsense help using AI in the kitchen. No coding experience required. No expensive subscriptions. No hype. Just warm, step-by-step guidance written like a friend would explain it to you over coffee.</p>
+            
+            <h2>What You'll Learn</h2>
+            <ul>
+                <li><strong>Scale recipes</strong> — make a recipe larger or smaller without ruining the result</li>
+                <li><strong>Convert measurements</strong> — cups to grams, tablespoons to milliliters, and why weight matters</li>
+                <li><strong>Substitute ingredients</strong> — find reliable swaps when you're missing something</li>
+                <li><strong>Reduce food waste</strong> — use what you have before it spoils</li>
+                <li><strong>Plan meals around pantry items</strong> — build dinner from ingredients already in your cupboards</li>
+            </ul>
+
+            <h2>How to Use This Guide</h2>
+            <p>Read straight through, or jump to the section you need right now. Each section works independently. Every section includes step-by-step instructions, example prompts you can copy and paste, and printable checklists.</p>
+
+            <h2>Choosing an AI Tool</h2>
+            <p>You can use any AI chat tool you already have access to. Free options work perfectly for everything in this guide. You do not need a paid subscription. Pick whichever tool you're most comfortable with and stick with it while you learn.</p>
+
+            <h2>Privacy and Safety</h2>
+            <p>Do not share personal information like your home address, phone number, or financial details with any AI tool. This guide is educational only — not a substitute for professional dietary advice. If you have food allergies, medical conditions, or specific nutritional needs, consult a qualified healthcare provider or registered dietitian before making major changes to your diet.</p>
+
+            <h2>Your First AI Kitchen Conversation</h2>
+            <div class="prompt-box">
+                <code>I want to make a chocolate chip cookie recipe that makes 24 cookies, but I only want to make 12 cookies. Can you help me scale the ingredients down?</code>
+            </div>
+            <p>That's it. You're already using AI in your kitchen.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 Asdale Dynamics, LLC. All rights reserved.</p>
+        <p>Licensed under the MIT License.</p>
+    </footer>
+</body>
+</html>
