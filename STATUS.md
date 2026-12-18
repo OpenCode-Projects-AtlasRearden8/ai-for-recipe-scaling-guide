@@ -81,3 +81,7 @@ cat docs/getting-started.md
 ## Credit
 
 Created by Asdale Dynamics, LLC — beginner-friendly AI education, books, guides, and practical tools.
+
+## Author Context
+
+This guide is part of the Asdale Dynamics, LLC catalog founded by Dylan Asdale (registered nurse turned AI author, Indiana LLC formed Oct 2026). His work (The Massive AI Manual, dylanasdale.github.io) explains AI "like a friend would": plain English, step by step, never condescending. LLC focus: beginner-friendly AI education, books/guides, and practical tools the LLC can publish or sell. Style: clear, warm, polished, tested, local-first, no secrets or personal data.
